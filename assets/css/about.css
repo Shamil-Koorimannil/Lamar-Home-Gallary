@@ -17,13 +17,15 @@
 
 /* Common Card Styles */
 .grid-item {
-    background: var(--bg-card);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     border-radius: 40px;
     padding: 2.5rem;
     position: relative;
     overflow: hidden;
-    /* The Cutout Trick: Matches body background to create spacing */
-    border: 10px solid var(--bg-body);
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -61,15 +63,16 @@
     font-weight: 800;
 }
 
-.text-gold {
-    background: var(--gold-gradient);
+.text-primary {
+    background: var(--brand-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
 }
 
 .hero-section p {
-    color: #ccc;
+    color: var(--text-gray);
     font-size: 1.1rem;
     line-height: 1.6;
     max-width: 90%;
@@ -89,14 +92,14 @@
     margin-bottom: 20px;
 }
 .icon-header i {
-    color: var(--gold);
+    color: var(--brand-primary);
     font-size: 1.8rem;
 }
 .icon-header h3 {
     text-transform: uppercase;
     letter-spacing: 1px;
     font-size: 1rem;
-    color: var(--text-white);
+    color: var(--text-main);
     font-weight: 700;
 }
 
@@ -106,13 +109,13 @@
     line-height: 1.6;
 }
 
-/* Tagline (Center) */
 .tagline-card {
     grid-column: span 1;
-    background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+    background: linear-gradient(135deg, var(--brand-primary) 0%, #066b9f 100%);
+    color: white;
     align-items: center;
     text-align: center;
-    border: 10px solid var(--bg-body);
+    border-radius: 40px;
 }
 
 .tagline-card h2 {
@@ -144,13 +147,13 @@
     text-align: center;
     flex: 1;
     padding: 0 20px;
-    border-right: 1px solid #333;
+    border-right: 1px solid #e0e0e0;
 }
 .value-box:last-child { border-right: none; }
 
-.value-box i { font-size: 2.2rem; margin-bottom: 20px; }
-.value-box h4 { color: white; margin-bottom: 10px; font-size: 1.2rem; }
-.value-box p { font-size: 0.95rem; margin: 0; color: #888; line-height: 1.5; }
+.value-box i { font-size: 2.2rem; margin-bottom: 20px; color: var(--brand-primary); }
+.value-box h4 { color: var(--text-main); margin-bottom: 10px; font-size: 1.2rem; }
+.value-box p { font-size: 0.95rem; margin: 0; color: var(--text-gray); line-height: 1.5; }
 
 
 /* ============================
@@ -168,7 +171,7 @@
     /* 2. Item Styling */
     .grid-item {
         width: 100%;
-        border: none; /* Remove cutout border on mobile to save space */
+        border: var(--glass-border);
         border-radius: 30px;
         margin-bottom: 20px;
         padding: 2rem;
@@ -199,7 +202,7 @@
         width: 100%;
         padding: 0 0 2rem 0; /* Add bottom padding */
         border-right: none;
-        border-bottom: 1px solid #333; /* Horizontal dividers */
+        border-bottom: 1px solid #e0e0e0; /* Horizontal dividers */
     }
     .value-box:last-child { 
         border-bottom: none; 

@@ -15,9 +15,10 @@
     font-weight: 800;
 }
 
-.text-gold {
-    background: var(--gold-gradient);
+.text-primary {
+    background: var(--brand-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
 }
@@ -48,9 +49,12 @@
     border-radius: 20px; /* Slightly smaller radius looks neater in grid */
     overflow: hidden;
     
-    /* Matches your cutout theme */
-    border: 5px solid var(--bg-body); 
-    background: var(--bg-card);
+    /* Liquid Glass Effect */
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    border: var(--glass-border);
+    box-shadow: var(--glass-shadow);
     
     /* Hardware acceleration for smooth hover */
     transform: translateZ(0); 
@@ -97,7 +101,7 @@
 }
 
 .overlay p {
-    color: var(--gold);
+    color: #e0f2fe;
     font-size: 0.8rem;
     font-weight: 600;
     transform: translateY(10px);
@@ -133,5 +137,5 @@
     .overlay p { font-size: 0.7rem; }
     
     /* Optional: Make border thinner on mobile to save space */
-    .gallery-item { border-width: 3px; border-radius: 15px; margin-bottom: 10px; }
+    .gallery-item { border-width: 1px; border-radius: 15px; margin-bottom: 10px; }
 }

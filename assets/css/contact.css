@@ -19,14 +19,15 @@
     font-weight: 800;
 }
 
-.text-gold {
-    background: var(--gold-gradient);
+.text-primary {
+    background: var(--brand-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
 .subtitle {
-    color: var(--text);
+    color: var(--text-gray);
     font-size: 0.9rem;
     margin-bottom: 3rem;
     max-width: 90%;
@@ -49,32 +50,34 @@
     width: 50px;
     height: 50px;
     border-radius: 50%;
-    background: #222;
+    background: rgba(255, 255, 255, 0.1);
     display: flex;
     align-items: center;
     justify-content: center;
-    color: var(--gold);
+    color: #fff;
     font-size: 1.2rem;
-    border: 1px solid #333;
+    border: 1px solid rgba(255, 255, 255, 0.2);
     transition: 0.3s;
 }
 
 .info-item:hover .icon-circle {
-    border-color: var(--gold);
-    box-shadow: 0 0 15px rgba(199, 163, 78, 0.2);
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 15px rgba(10, 130, 195, 0.2);
 }
 
-.info-item h4 { color: white; margin-bottom: 2px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
+.info-item h4 { color: var(--text-main); margin-bottom: 2px; font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; }
 .info-item p { color: var(--text-gray); }
 
 
 /* --- RIGHT SIDE: PREMIUM FORM --- */
 .form-card {
-    background: var(--bg-card);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     padding: 3rem;
     border-radius: 40px;
-    border: 1px solid #222;
-    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+    border: var(--glass-border);
+    box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.15), 0 20px 50px rgba(0,0,0,0.05);
 }
 
 .form-row {
@@ -103,21 +106,21 @@ label {
 /* INPUT STYLES */
 input, select, textarea {
     width: 100%;
-    background: #0a0a0a; /* Darker than card */
-    border: 1px solid #333;
+    background: rgba(255, 255, 255, 0.05); /* Lighter than card */
+    border: 1px solid rgba(255, 255, 255, 0.2);
     padding: 15px 20px;
     border-radius: 20px; /* Pill shape inputs */
-    color: white;
+    color: var(--text-main);
     font-size: 1rem;
     outline: none;
     transition: 0.3s;
 }
 
-/* Gold Glow on Focus */
+/* Primary Glow on Focus */
 input:focus, select:focus, textarea:focus {
-    border-color: var(--gold);
-    box-shadow: 0 0 10px rgba(199, 163, 78, 0.1);
-    background: #111;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 10px rgba(10, 130, 195, 0.1);
+    background: rgba(255, 255, 255, 0.1);
 }
 
 /* Custom Select Dropdown Arrow */
@@ -142,8 +145,8 @@ textarea {
     padding: 18px;
     border-radius: 50px;
     border: none;
-    background: var(--gold-gradient);
-    color: black;
+    background: var(--brand-gradient);
+    color: white;
     font-size: 1rem;
     font-weight: 800;
     text-transform: uppercase;
@@ -159,7 +162,7 @@ textarea {
 
 .btn-submit:hover {
     transform: translateY(-3px);
-    box-shadow: 0 10px 20px rgba(199, 163, 78, 0.3);
+    box-shadow: 0 10px 20px rgba(10, 130, 195, 0.3);
 }
 
 
@@ -167,8 +170,10 @@ textarea {
 
 
 .flatpickr-calendar {
-    background: var(--bg-card) !important; /* Dark Card Background */
-    border: 1px solid #333 !important;
+    background: var(--glass-bg) !important;
+    backdrop-filter: var(--glass-blur) !important;
+    -webkit-backdrop-filter: var(--glass-blur) !important;
+    border: var(--glass-border) !important;
     border-radius: 20px !important;
     box-shadow: 0 15px 40px rgba(0,0,0,0.5) !important;
     color: white !important;
@@ -300,7 +305,7 @@ input[type="date"].has-value::-webkit-datetime-edit-year-field {
         gap: 1rem;
     }
     .info-item { 
-        background: #111; 
+        background: rgba(255, 255, 255, 0.05); 
         padding: 10px 20px; 
         border-radius: 30px; 
     }

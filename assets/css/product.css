@@ -3,32 +3,33 @@
    ============================ */
 
 /* --- HEADER --- */
-.wedding-header {
+.product-header {
     text-align: center;
     padding: 2rem 0 1rem 0;
 }
 
-.wedding-header h1 {
+.product-header h1 {
     font-size: 3rem;
     margin-bottom: 0.5rem;
     font-weight: 800;
 }
 
-.text-gold {
-    background: var(--gold-gradient);
+.text-primary {
+    background: var(--brand-gradient);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     display: inline-block;
 }
 
-.wedding-header p {
+.product-header p {
     color: var(--text-gray);
     font-size: 1.1rem;
 }
 
 
 /* --- THE FAN LAYOUT CONTAINER --- */
-.wedding-grid {
+.product-grid {
     display: flex;
     justify-content: center;
     align-items: center;
@@ -44,7 +45,7 @@
 }
 
 /* --- BASE CARD STYLE --- */
-.wedding-card {
+.product-card {
     position: relative;
     /* Fixed dimensions are crucial for the fan effect */
     width: 280px; 
@@ -53,42 +54,44 @@
     border-radius: 30px;
     overflow: hidden;
     cursor: pointer;
-    border: 4px solid var(--bg-body);
-    background: #000;
+    border: var(--glass-border);
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     
     /* Smooth Animation */
     transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     
     /* Default Shadow */
-    box-shadow: -10px 10px 20px rgba(0,0,0,0.5);
+    box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.15), -10px 10px 20px rgba(0,0,0,0.5);
 }
 
 
 /* --- THE FAN POSITIONING (4 Cards) --- */
 
 /* Card 1: Far Left (Rotated Left + Lower) */
-.wedding-card:nth-child(1) {
+.product-card:nth-child(1) {
     transform: rotate(-12deg) translateY(40px);
     z-index: 1;
     margin-right: -50px; /* Overlap next card */
 }
 
 /* Card 2: Center Left (Slight Left + Higher) */
-.wedding-card:nth-child(2) {
+.product-card:nth-child(2) {
     transform: rotate(-5deg) translateY(0px);
     z-index: 2;
     margin-right: -50px;
 }
 
 /* Card 3: Center Right (Slight Right + Higher) */
-.wedding-card:nth-child(3) {
+.product-card:nth-child(3) {
     transform: rotate(5deg) translateY(0px);
     z-index: 2;
     margin-right: -50px;
 }
 
 /* Card 4: Far Right (Rotated Right + Lower) */
-.wedding-card:nth-child(4) {
+.product-card:nth-child(4) {
     transform: rotate(12deg) translateY(40px);
     z-index: 1;
     margin-right: 0; /* Last card needs no right margin */
@@ -96,15 +99,15 @@
 
 
 /* --- HOVER EFFECT (The "Pop Out") --- */
-.wedding-card:hover {
+.product-card:hover {
     /* Straighten, Pop Up, and Scale */
     transform: rotate(0deg) translateY(-30px) scale(1.15) !important;
     z-index: 100; /* Bring to absolute front */
     margin: 0 30px; /* Push neighbors away slightly */
     
-    /* Gold Glow */
-    border-color: var(--gold);
-    box-shadow: 0 20px 60px rgba(199, 163, 78, 0.4);
+    /* Primary Glow */
+    border-color: var(--brand-primary);
+    box-shadow: 0 20px 60px rgba(10, 130, 195, 0.4);
 }
 
 
@@ -118,7 +121,7 @@
     filter: brightness(0.9); /* Slight dim to make text pop */
     transition: transform 0.5s ease;
 }
-.wedding-card:hover .card-bg { transform: scale(1.1); filter: brightness(1); }
+.product-card:hover .card-bg { transform: scale(1.1); filter: brightness(1); }
 
 /* 2. Black Shadow Gradient (Bottom to Top) */
 .card-gradient {
@@ -153,14 +156,14 @@
 @media (max-width: 1024px) {
     
     /* FAN DOESN'T WORK ON PHONE -> SWITCH TO STACK */
-    .wedding-grid {
+    .product-grid {
         flex-direction: column; /* Vertical Stack */
         gap: 20px;
         height: auto;
         padding-bottom: 120px; /* Space for bottom nav */
     }
 
-    .wedding-card {
+    .product-card {
         width: 100%; /* Full Width */
         height: 500px; /* Shorter Cards */
         margin-right: 0 !important; /* Remove overlap */
@@ -168,7 +171,7 @@
     }
 
     /* Keep simple hover for mobile */
-    .wedding-card:hover {
+    .product-card:hover {
         transform: scale(1.02) !important;
         margin: 0;
         z-index: 1;

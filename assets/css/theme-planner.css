@@ -70,7 +70,9 @@
 }
 
 .article-content {
-    background: #000; /* Pure Black Card */
+    background: var(--glass-bg);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
     max-width: 900px; /* Optimal reading width */
     width: 100%;
     padding: 5rem;
@@ -79,8 +81,8 @@
     margin-top: -100px; 
     
     border-radius: 40px;
-    border: 1px solid #222;
-    box-shadow: 0 -20px 60px rgba(0,0,0,0.5); /* Shadow going upwards */
+    border: var(--glass-border);
+    box-shadow: inset 1px 1px 0px rgba(255, 255, 255, 0.15), 0 -20px 60px rgba(0,0,0,0.5); /* Shadow going upwards */
 }
 
 /* Text Styling */
@@ -125,10 +127,10 @@
 .cta-box {
     margin-top: 4rem;
     padding: 3rem;
-    border: 1px solid #333;
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 30px;
     text-align: center;
-    background: #0a0a0a;
+    background: rgba(255, 255, 255, 0.05);
 }
 .cta-box h3 { margin-top: 0; margin-bottom: 1.5rem; }
 

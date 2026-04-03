@@ -87,14 +87,6 @@ function updateSidebarActiveState(currentUrl) {
 
 // Function to re-run scripts that might break after swapping content
 function reinitializeScripts() {
-    // If you are on the contact page, restart the Datepicker
-    if (document.querySelector('.datepicker') && window.flatpickr) {
-        flatpickr(".datepicker", {
-            dateFormat: "F j, Y",
-            minDate: "today",
-            disableMobile: "true"
-        });
-    }
     // Scroll to top
     window.scrollTo(0, 0);
 }
