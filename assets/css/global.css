@@ -40,16 +40,29 @@
     font-family: 'Segoe UI', sans-serif;
 }
 
+html, body {
+    overflow-x: hidden;
+    max-width: 100%;
+}
+
 body {
+    display: flex;
+    min-height: 100vh;
+    color: var(--text-main);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: -10vh;
+    left: -10vw;
+    width: 120vw;
+    height: 120vh;
     background-color: var(--bg-body);
     background-image: url('../images/products/Lamar%20img%201.png');
     background-size: cover;
     background-position: center;
-    background-attachment: fixed;
-    color: var(--text-main);
-    display: flex;
-    min-height: 100vh;
-    overflow-x: hidden;
+    z-index: -999;
 }
 
 a {
@@ -81,6 +94,8 @@ ul {
     border-radius: 50px;
     display: flex;
     flex-direction: column;
+    
+    /* Hardware acceleration rules removed to prevent iOS Safari jumping/flickering bug with position: fixed */
     padding: 2rem 0;
     z-index: 100;
     align-items: center;
@@ -149,13 +164,12 @@ ul {
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-top: 1px solid #e0e0e0;
     width: 60%;
 }
 
 .logo-circle {
-    width: 40px;
-    height: 40px;
+    width: 60px;
+    height: 60px;
     border-radius: 50%;
     border: 1px solid var(--brand-primary);
     /* Use richer solid blue border */
@@ -198,6 +212,8 @@ ul {
     gap: 20px;
     z-index: 100;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+
+    /* Hardware acceleration rules removed to prevent iOS Safari jumping/flickering bug with position: fixed */
 }
 
 .cta-icon-btn {
@@ -263,21 +279,7 @@ ul {
 /* ============================
    MINIMAL PAGE TRANSITION
    ============================ */
-#transition-veil {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--bg-body);
-    /* Matches your deep black background */
-    z-index: 9999;
 
-    /* Start fully visible to hide the "flash" of loading */
-    opacity: 1;
-    pointer-events: all;
-    /* Block clicks while loading */
-}
 
 
 
@@ -293,7 +295,7 @@ ul {
    BRANDS WE DEAL WITH
    ============================ */
 .brands-section {
-    padding: 2.5rem 0;
+    padding: 1.5rem 0;
     margin-bottom: var(--gap);
     background: var(--glass-bg);
     backdrop-filter: var(--glass-blur);
@@ -313,7 +315,7 @@ ul {
     font-size: 0.9rem;
     text-transform: uppercase;
     letter-spacing: 3px;
-    margin-bottom: 2rem;
+    margin-bottom: 1rem;
 }
 
 .brands-marquee {
@@ -342,7 +344,7 @@ ul {
 }
 
 .brand-item {
-    font-size: 1.8rem;
+    font-size: 1.3rem;
     font-weight: 800;
     color: var(--text-gray);
     text-transform: uppercase;
@@ -364,8 +366,17 @@ ul {
     transform: scale(1.05);
 }
 
-.brand-item:hover i {
+.brand-item:hover i, .brand-item:hover .brand-logo {
     opacity: 1;
+    filter: none;
+}
+
+.brand-logo {
+    height: 40px;
+    width: auto;
+    object-fit: contain;
+    filter: grayscale(100%) opacity(0.8);
+    transition: filter 0.4s ease, opacity 0.4s ease;
 }
 
 @keyframes scroll-brands {
@@ -444,8 +455,8 @@ ul {
     }
 
     .logo-circle {
-        width: 28px;
-        height: 28px;
+        width: 40px;
+        height: 40px;
     }
 
     /* Content Layout */
@@ -456,19 +467,19 @@ ul {
         /* Standard padding */
     }
 
-    /* Brands Section Mobile Adjustments */
     .brands-section {
+        margin-top: 10px; /* Reduced gap */
         border-radius: 30px;
         margin-bottom: 20px;
-        padding: 2rem 0;
+        padding: 1rem 0;
     }
 
     .brands-section h3 {
-        margin-bottom: 1.5rem;
+        margin-bottom: 1rem;
     }
 
     .brand-item {
-        font-size: 1.2rem;
+        font-size: 1rem;
         gap: 0.5rem;
     }
 

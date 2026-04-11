@@ -6,15 +6,15 @@ document.addEventListener('DOMContentLoaded', () => {
     document.body.addEventListener('click', e => {
         const link = e.target.closest('a');
         
-        // Only intercept internal links (same website)
-        // And ignore links that open in new tab or are just anchors (#)
         if (link && 
             link.href.startsWith(window.location.origin) && 
             link.target !== '_blank' && 
             !link.getAttribute('href').startsWith('#')) {
             
-            e.preventDefault(); // STOP the browser from reloading
-            navigateTo(link.href);
+            if (link.pathname.endsWith('.html') || link.pathname.endsWith('/')) {
+                e.preventDefault(); 
+                navigateTo(link.href);
+            }
         }
     });
 
@@ -23,70 +23,149 @@ document.addEventListener('DOMContentLoaded', () => {
         loadPage(window.location.href, false);
     });
 
-    // 3. Highlight the correct sidebar link on initial load
     updateSidebarActiveState(window.location.href);
 });
 
-// THE MAGIC FUNCTION
 async function navigateTo(url) {
-    history.pushState(null, null, url); // Update URL bar without reloading
+    history.pushState(null, null, url); 
     await loadPage(url);
 }
 
+// Ensure body strictly hides overflow during transition
+document.body.style.overflowX = 'hidden';
+
 async function loadPage(url) {
-    const mainContent = document.querySelector('.main-content');
+    const oldContent = document.querySelector('.main-content');
     
-    // Optional: Add a fade-out effect here if you want
-    mainContent.style.opacity = '0.5'; 
+    // Before we start, let's scroll to the top so everything aligns neatly
+    window.scrollTo({ top: 0, behavior: 'instant' });
 
     try {
-        // Fetch the new HTML file
         const response = await fetch(url);
         const html = await response.text();
         
-        // Parse the HTML
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         
-        // Get the new content
-        const newContent = doc.querySelector('.main-content').innerHTML;
+        // --- 1. DYNAMICALLY SWAP CSS STYLESHEETS ---
+        const oldLinks = Array.from(document.head.querySelectorAll('link[rel="stylesheet"]'));
+        const newLinks = Array.from(doc.head.querySelectorAll('link[rel="stylesheet"]'));
         
-        // Swap it in!
-        mainContent.innerHTML = newContent;
+        const oldHrefs = oldLinks.map(l => l.getAttribute('href'));
+        const newHrefs = newLinks.map(l => l.getAttribute('href'));
         
-        // Update Title
+        // Add new stylesheets
+        newLinks.forEach(link => {
+            if (!oldHrefs.includes(link.getAttribute('href'))) {
+                const newLink = document.createElement('link');
+                newLink.rel = 'stylesheet';
+                newLink.href = link.getAttribute('href');
+                document.head.appendChild(newLink);
+            }
+        });
+
+        // Store old stylesheets to remove AFTER animation
+        const linksToRemove = oldLinks.filter(link => !newHrefs.includes(link.getAttribute('href')));
+
+        // --- 2. PREPARE THE NEW CONTENT FOR ANIMATION ---
+        const newContent = doc.querySelector('.main-content');
+        
+        // Lock its position so it floats exactly over the old layout without pushing it down
+        newContent.style.position = 'absolute';
+        newContent.style.top = oldContent.offsetTop + 'px';
+        newContent.style.left = '0'; // Relies on standard margin-left
+        newContent.style.width = getComputedStyle(oldContent).width;
+        newContent.style.zIndex = '10';
+
+        // Inject alongside old content
+        oldContent.parentNode.insertBefore(newContent, oldContent.nextSibling);
+
+        // --- 3. ANIMATE FLOW TRANSITION ---
+        const slideDuration = 450; // smooth 0.45s 
+        const slideEasing = 'cubic-bezier(0.25, 1, 0.5, 1)'; // very smooth mechanical slide
+        const slideDistance = window.innerWidth + 200; // ensure it clears the screen completely
+
+        // Old content slides out to the LEFT
+        oldContent.animate([
+            { transform: 'translateX(0)' },
+            { transform: `translateX(-${slideDistance}px)` }
+        ], { 
+            duration: slideDuration, 
+            easing: slideEasing,
+            fill: 'forwards'
+        });
+
+        // New content slides in from the RIGHT
+        const slideInAnimation = newContent.animate([
+            { transform: `translateX(${slideDistance}px)` },
+            { transform: 'translateX(0)' }
+        ], { 
+            duration: slideDuration, 
+            easing: slideEasing,
+            fill: 'forwards'
+        });
+
+        // --- 4. UPDATE BROWSER AND SIDEBAR ONCE LOADED ---
         document.title = doc.title;
-        
-        // Update Sidebar Active Icon
-        updateSidebarActiveState(url);
-        
-        // Restore opacity
-        mainContent.style.opacity = '1';
-        
-        // IMPORTANT: If you have page-specific scripts (like the Contact Form Datepicker),
-        // You need to re-initialize them here.
-        reinitializeScripts();
+        if (typeof highlightActiveLink === 'function') {
+            highlightActiveLink();
+        } else {
+            updateSidebarActiveState(url);
+        }
+
+        // --- 5. CLEANUP POST-ANIMATION ---
+        slideInAnimation.onfinish = () => {
+            // Un-position the new content so it resumes strictly controlling the layout
+            newContent.style.position = '';
+            newContent.style.top = '';
+            newContent.style.left = '';
+            newContent.style.width = '';
+            newContent.style.zIndex = '';
+            newContent.style.transform = ''; // clear fill: 'forwards' transform
+
+            // Safely delete old content
+            oldContent.remove();
+            
+            // Remove old stylesheets now that animation is done
+            linksToRemove.forEach(link => link.remove());
+            
+            reinitializeScripts();
+        };
 
     } catch (error) {
         console.error('Error loading page:', error);
-        window.location.href = url; // Fallback to normal reload if error
+        window.location.href = url; // Fallback to normal reload if heavily broken
     }
 }
 
 function updateSidebarActiveState(currentUrl) {
-    // Remove active class from all
     document.querySelectorAll('.nav-links a, .mobile-item').forEach(link => {
         link.classList.remove('active');
-        
-        // Add active class if this link matches current URL
         if (link.href === currentUrl || (currentUrl.endsWith('/') && link.href.includes('index.html'))) {
             link.classList.add('active');
         }
     });
 }
 
-// Function to re-run scripts that might break after swapping content
 function reinitializeScripts() {
-    // Scroll to top
     window.scrollTo(0, 0);
+
+    // If gallery is loaded but script isn't, or we need to re-run it
+    if (document.getElementById('gallery-container')) {
+        if (typeof window.loadGallery === 'function') {
+            window.loadGallery();
+        } else {
+            // Dynamically load gallery.js if it hasn't been loaded yet
+            const script = document.createElement('script');
+            script.type = 'module';
+            script.src = 'assets/js/gallery.js';
+            document.body.appendChild(script);
+            
+            script.onload = () => {
+                if (typeof window.loadGallery === 'function') {
+                    window.loadGallery();
+                }
+            };
+        }
+    }
 }

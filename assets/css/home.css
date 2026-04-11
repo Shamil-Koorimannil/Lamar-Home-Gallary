@@ -9,7 +9,7 @@
        Matches the Sidebar height perfectly */
     height: calc(100vh - var(--cta-height) - (var(--gap) * 3));
 
-    margin-bottom: var(--gap);
+    margin-bottom: 10px; /* Reduced gap before brands section */
     display: block;
 }
 
@@ -32,7 +32,7 @@
     padding: 3rem;
 
     width: 100%;
-    height: 100%;
+    height: 90%;
 }
 
 /* Background Image */
@@ -114,11 +114,9 @@
     height: auto;
     min-height: 280px;
 
-    background: var(--glass-bg);
-    backdrop-filter: var(--glass-blur);
-    -webkit-backdrop-filter: var(--glass-blur);
-    border: var(--glass-border);
-    box-shadow: var(--glass-shadow);
+    background: transparent;
+    border: none;
+    box-shadow: none;
     border-radius: 40px;
 
     padding: 2rem;
@@ -230,7 +228,7 @@
     /* 1. RESET HEIGHTS */
     .home-grid {
         height: auto;
-        margin-bottom: 20px;
+        margin-bottom: 10px; /* Reduced gap */
     }
 
     /* 2. HERO CARD STACKING */
@@ -265,12 +263,10 @@
         height: auto;
         min-height: 0;
 
-        border: var(--glass-border);
+        border: none;
         border-radius: 25px;
-        background: var(--glass-bg);
-        backdrop-filter: var(--glass-blur);
-        -webkit-backdrop-filter: var(--glass-blur);
-        box-shadow: var(--glass-shadow);
+        background: transparent;
+        box-shadow: none;
 
         margin-top: 2rem;
         padding: 1.5rem;

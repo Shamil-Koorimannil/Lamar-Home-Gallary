@@ -123,14 +123,96 @@ input:focus, select:focus, textarea:focus {
     background: rgba(255, 255, 255, 0.1);
 }
 
-/* Custom Select Dropdown Arrow */
-select {
-    appearance: none;
-    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='gray'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
-    background-repeat: no-repeat;
-    background-position: right 15px center;
-    background-size: 20px;
+/* Custom Dropdown Styling */
+.custom-select-wrapper {
+    position: relative;
+    user-select: none;
+    width: 100%;
+}
+
+.custom-select-trigger {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 20px;
+    color: var(--text-main);
+    font-size: 1rem;
     cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+}
+
+.custom-select-wrapper.open .custom-select-trigger {
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 10px rgba(10, 130, 195, 0.1);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.custom-select-trigger i {
+    transition: transform 0.3s ease;
+    color: var(--text-gray);
+}
+
+.custom-select-wrapper.open .custom-select-trigger i {
+    transform: rotate(180deg);
+}
+
+.custom-select-options {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    right: 0;
+    background: rgba(20, 20, 20, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    overflow: hidden;
+    max-height: 250px;
+    overflow-y: auto;
+    z-index: 100;
+    
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.2) transparent;
+    
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+}
+
+.custom-select-options::-webkit-scrollbar {
+    width: 6px;
+}
+.custom-select-options::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+.custom-select-wrapper.open .custom-select-options {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.custom-option {
+    padding: 12px 20px;
+    color: var(--text-gray);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 0.95rem;
+}
+
+.custom-option:hover, .custom-option.selected {
+    background: rgba(255, 255, 255, 0.08); /* slight highlight */
+    color: var(--text-main);
+}
+.custom-option.selected {
+    color: var(--brand-primary);
+    font-weight: 600;
 }
 
 textarea {
@@ -319,4 +401,12 @@ input[type="date"].has-value::-webkit-datetime-edit-year-field {
     
     /* Extra padding at bottom so Mobile Nav doesn't cover form */
     .main-content { padding-bottom: 150px; }
+}
+
+@media (max-width: 480px) {
+    .contact-info h1 { font-size: 2rem; }
+    .form-card { padding: 1.5rem; border-radius: 20px;}
+    .info-grid { flex-direction: column; align-items: stretch; }
+    .info-item { width: 100%; justify-content: flex-start; }
+    input, select, textarea { padding: 12px 15px; font-size: 0.9rem; }
 }

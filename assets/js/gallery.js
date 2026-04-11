@@ -8,90 +8,111 @@ const client = createClient({
 })
 */
 
-// 2. DEMO DATA (Expanded to 12 Mixed-Size Images)
+// 2. PRODUCT DATA
 const mockData = [
     {
-        title: "Royal Wedding",
-        category: "Le Meridien",
-        // Tall
-        imageUrl: "https://images.unsplash.com/photo-1519225421980-715cb0202128?q=80&w=800&auto=format&fit=crop"
+        title: "Elegant Wash Basin",
+        category: "Basin",
+        imageUrl: "assets/images/products/Wash basin 1.png"
     },
     {
-        title: "Elegant Decor",
-        category: "Floral Setup",
-        // Wide
-        imageUrl: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?q=80&w=800&auto=format&fit=crop"
+        title: "Modern Wash Basin",
+        category: "Basin",
+        imageUrl: "assets/images/products/Wash basin 2.png"
     },
     {
-        title: "Corporate Gala",
-        category: "Annual Meet",
-        // Square
-        imageUrl: "https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=800&auto=format&fit=crop"
+        title: "Relaxing Bath Tub",
+        category: "Bath Tub",
+        imageUrl: "assets/images/products/Bath tub 1.png"
     },
     {
-        title: "Beachside Vows",
-        category: "Destination",
-        // Tall
-        imageUrl: "https://images.unsplash.com/photo-1515934751635-c81c6bc9a2d8?q=80&w=800&auto=format&fit=crop"
+        title: "Luxury Bath Tub",
+        category: "Bath Tub",
+        imageUrl: "assets/images/products/Bath tub 2.png"
     },
     {
-        title: "Luxury Dining",
-        category: "Table Setting",
-        // Tall
-        imageUrl: "https://images.unsplash.com/photo-1530103862676-de3c9da59af7?q=80&w=800&auto=format&fit=crop"
+        title: "Premium Closet",
+        category: "Closet",
+        imageUrl: "assets/images/products/Closet 1.png"
     },
     {
-        title: "Concert Stage",
-        category: "Live Events",
-        // Wide
-        imageUrl: "https://images.unsplash.com/photo-1459749411177-3a269496a607?q=80&w=800&auto=format&fit=crop"
+        title: "Modern Closet",
+        category: "Closet",
+        imageUrl: "assets/images/products/Closet 2.png"
     },
     {
-        title: "Bride Portrait",
-        category: "Photography",
-        // Tall
-        imageUrl: "https://images.unsplash.com/photo-1606800052052-a08af7148866?q=80&w=800&auto=format&fit=crop"
+        title: "Luxury Jacuzzi",
+        category: "Jacuzzi",
+        imageUrl: "assets/images/products/Jacuzzi 1.png"
     },
     {
-        title: "Evening Reception",
-        category: "Outdoor",
-        // Wide
-        imageUrl: "https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop"
+        title: "Premium Jacuzzi",
+        category: "Jacuzzi",
+        imageUrl: "assets/images/products/Jacuzzi 2.png"
     },
     {
-        title: "Floral Arch",
-        category: "Decor",
-        // Tall
-        imageUrl: "https://images.unsplash.com/photo-1520854221256-17451cc330e7?q=80&w=800&auto=format&fit=crop"
+        title: "Designer Kitchen",
+        category: "Kitchen",
+        imageUrl: "assets/images/products/Kitchen.png"
     },
     {
-        title: "Birthday Bash",
-        category: "Private Party",
-        // Square
-        imageUrl: "https://images.unsplash.com/photo-1530023367847-a683933f4172?q=80&w=800&auto=format&fit=crop"
+        title: "Lamar Setup 1",
+        category: "Complete Setup",
+        imageUrl: "assets/images/products/Lamar img 1.png"
     },
     {
-        title: "Cake Detail",
-        category: "Catering",
-        // Square
-        imageUrl: "https://images.unsplash.com/photo-1535254973040-607b474cb50d?q=80&w=800&auto=format&fit=crop"
+        title: "Lamar Setup 2",
+        category: "Complete Setup",
+        imageUrl: "assets/images/products/Lamar img 2.png"
     },
     {
-        title: "Grand Entrance",
-        category: "Venue",
-        // Wide
-        imageUrl: "https://images.unsplash.com/photo-1561489404-4348d34978bb?q=80&w=800&auto=format&fit=crop"
+        title: "Classic Wash Basin",
+        category: "Basin",
+        imageUrl: "assets/images/products/Wash basin 3.png"
+    },
+    {
+        title: "Sleek Wash Basin",
+        category: "Basin",
+        imageUrl: "assets/images/products/Wash basin 4.png"
+    },
+    {
+        title: "Premium Wash Basin",
+        category: "Basin",
+        imageUrl: "assets/images/products/Wash basin 5.png"
+    },
+    {
+        title: "Luxury Shower",
+        category: "Shower",
+        imageUrl: "assets/images/products/Shower 1.png"
+    },
+    {
+        title: "Premium Tiles",
+        category: "Tiles",
+        imageUrl: "assets/images/products/Tiles 1.png"
     }
 ];
 
 // 3. RENDER FUNCTION
-function loadGallery() {
+window.loadGallery = function() {
     const container = document.getElementById('gallery-container');
     
     if(container) {
         container.innerHTML = '';
 
-        mockData.forEach(item => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const filterCategory = urlParams.get('category');
+        
+        let filteredData = mockData;
+        if (filterCategory) {
+            filteredData = mockData.filter(item => item.category === filterCategory);
+        }
+
+        if (filteredData.length === 0) {
+            container.innerHTML = '<p style="text-align:center; color:#888; width:100%;">No products found in this category.</p>';
+            return;
+        }
+
+        filteredData.forEach(item => {
             const card = document.createElement('div');
             card.className = 'gallery-item';
 
@@ -117,6 +138,7 @@ function loadGallery() {
             });
         }
     }
-}
+};
 
-loadGallery();
+// Initial load for direct hits
+window.loadGallery();

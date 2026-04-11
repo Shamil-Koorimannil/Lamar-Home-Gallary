@@ -155,17 +155,21 @@
    ============================ */
 @media (max-width: 1024px) {
     
-    /* FAN DOESN'T WORK ON PHONE -> SWITCH TO STACK */
+    /* FAN DOESN'T WORK ON PHONE -> SWITCH TO GRID GRID */
     .product-grid {
-        flex-direction: column; /* Vertical Stack */
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
         gap: 20px;
         height: auto;
         padding-bottom: 120px; /* Space for bottom nav */
+        /* Set padding so shadows don't clip */
+        padding-left: 20px;
+        padding-right: 20px;
     }
 
     .product-card {
-        width: 100%; /* Full Width */
-        height: 500px; /* Shorter Cards */
+        width: 100%; /* Full Grid cell width */
+        height: 250px; /* Shorter Cards to keep good aspect ratio */
         margin-right: 0 !important; /* Remove overlap */
         transform: none !important; /* Remove rotation */
     }
